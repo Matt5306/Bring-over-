@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Support SOPs - Junior Tech Guide</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { 
+  font-family: 'Segoe UI', system-ui, sans-serif; 
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  min-height: 100vh;
+  color: #fff;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 40px 20px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 20px;
+  margin-bottom: 30px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 2.5em; margin-bottom: 10px; }
+.header p { color: #a0a0a0; font-size: 1.1em; }
+.badge {
+  display: inline-block;
+  background: #4CAF50;
+  color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.8em;
+  margin-top: 15px;
+}
+
+/* Search */
+.search-box {
+  background: rgba(255,255,255,0.1);
+  border-radius: 50px;
+  padding: 15px 25px;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.search-box input {
+  flex: 1;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.1em;
+  outline: none;
+}
+.search-box input::placeholder { color: #666; }
+.search-icon { font-size: 1.3em; margin-right: 15px; color: #666; }
+
+/* Category Tabs */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+.tab {
+  padding: 12px 25px;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  border-radius: 25px;
+  color: white;
+  cursor: pointer;
+  font-size: 1em;
+  transition: all 0.3s;
+}
+.tab:hover { background: rgba(255,255,255,0.2); }
+.tab.active { background: #4361ee; }
+
+/* Issue Cards */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 15px;
+  padding: 25px;
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.3s;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #4361ee;
+  background: rgba(255,255,255,0.08);
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.card-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5em;
+  margin-right: 15px;
+}
+.card-icon.gws { background: linear-gradient(135deg, #4285f4, #34a853); }
+.card-icon.ecom { background: linear-gradient(135deg, #95bf47, #5c8a2f); }
+.card-icon.security { background: linear-gradient(135deg, #ea4335, #c5221f); }
+.card-title { font-size: 1.2em; font-weight: 600; }
+.card-subtitle { color: #888; font-size: 0.9em; margin-top: 3px; }
+.card-description { color: #a0a0a0; line-height: 1.5; margin-bottom: 15px; }
+.card-meta {
+  display: flex;
+  gap: 15px;
+  font-size: 0.85em;
+  color: #666;
+}
+.card-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.difficulty {
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 0.75em;
+  font-weight: 600;
+}
+.difficulty.easy { background: #4CAF50; color: white; }
+.difficulty.medium { background: #FF9800; color: white; }
+.difficulty.hard { background: #f44336; color: white; }
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+.stat-card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.stat-number { font-size: 2em; font-weight: bold; color: #4361ee; }
+.stat-label { color: #888; font-size: 0.9em; margin-top: 5px; }
+
+/* Section Headers */
+.section-header {
+  display: flex;
+  align-items: center;
+  margin: 40px 0 20px 0;
+}
+.section-header h2 { font-size: 1.5em; }
+.section-header .line { flex: 1; height: 1px; background: rgba(255,255,255,0.1); margin-left: 20px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .cards-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>🛠️ IT Support SOPs</h1>
+    <p>Step-by-step guides for common IT issues. Click any card to see the full walkthrough.</p>
+    <span class="badge">Junior Tech Edition</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-number">15</div>
+      <div class="stat-label">Total SOPs</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">8</div>
+      <div class="stat-label">Google Workspace</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">7</div>
+      <div class="stat-label">E-Commerce</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">5</div>
+      <div class="stat-label">Scripts</div>
+    </div>
+  </div>
+
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search" placeholder="Search for an issue... (e.g., 'password reset', 'can't login', 'order missing')" onkeyup="filterCards()">
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="filterCategory('all')">All Issues</button>
+    <button class="tab" onclick="filterCategory('gws')">Google Workspace</button>
+    <button class="tab" onclick="filterCategory('ecom')">E-Commerce</button>
+    <button class="tab" onclick="filterCategory('security')">Security</button>
+  </div>
+
+  <!-- Google Workspace Issues -->
+  <div class="section-header">
+    <h2>🔐 Login & Access Issues</h2>
+    <div class="line"></div>
+  </div>
+  
+  <div class="cards-grid" id="cards">
+    
+    <a href="gws/password-reset.html" class="card" data-category="gws" data-keywords="password reset forgot login cant access">
+      <div class="card-header">
+        <div class="card-icon gws">🔑</div>
+        <div>
+          <div class="card-title">Password Reset</div>
+          <div class="card-subtitle">GWS-01a</div>
+        </div>
+      </div>
+      <div class="card-description">User forgot password or password isn't working. Step-by-step guide to reset and verify.</div>
+      <div class="card-meta">
+        <span class="difficulty easy">Easy</span>
+        <span>⏱️ 5 min</span>
+        <span>📊 Very Common</span>
+      </div>
+    </a>
+
+    <a href="gws/mfa-lockout.html" class="card" data-category="gws" data-keywords="mfa 2fa locked out authenticator phone lost verification code">
+      <div class="card-header">
+        <div class="card-icon gws">📱</div>
+        <div>
+          <div class="card-title">MFA/2FA Lockout</div>
+          <div class="card-subtitle">GWS-01b</div>
+        </div>
+      </div>
+      <div class="card-description">User lost phone, can't get verification code, or authenticator app not working.</div>
+      <div class="card-meta">
+        <span class="difficulty easy">Easy</span>
+        <span>⏱️ 10 min</span>
+        <span>📊 Common</span>
+      </div>
+    </a>
+
+    <a href="gws/account-suspended.html" class="card" data-category="gws security" data-keywords="suspended locked disabled account blocked">
+      <div class="card-header">
+        <div class="card-icon security">🚫</div>
+        <div>
+          <div class="card-title">Account Suspended</div>
+          <div class="card-subtitle">GWS-01c</div>
+        </div>
+      </div>
+      <div class="card-description">User account shows as suspended. Check why and unsuspend if appropriate.</div>
+      <div class="card-meta">
+        <span class="difficulty medium">Medium</span>
+        <span>⏱️ 15 min</span>
+        <span>📊 Occasional</span>
+      </div>
+    </a>
+
+    <a href="gws/sso-not-working.html" class="card" data-category="gws" data-keywords="sso single sign on saml third party app zendesk">
+      <div class="card-header">
+        <div class="card-icon gws">🔗</div>
+        <div>
+          <div class="card-title">SSO/App Access Denied</div>
+          <div class="card-subtitle">GWS-01d</div>
+        </div>
+      </div>
+      <div class="card-description">User can login to Google but can't access Zendesk, Shopify, or other apps.</div>
+      <div class="card-meta">
+        <span class="difficulty medium">Medium</span>
+        <span>⏱️ 20 min</span>
+        <span>📊 Occasional</span>
+      </div>
+    </a>
+
+    <a href="gws/context-aware-denied.html" class="card" data-category="gws security" data-keywords="context aware access denied device browser endpoint verification">
+      <div class="card-header">
+        <div class="card-icon security">🛡️</div>
+        <div>
+          <div class="card-title">Context-Aware Access Denied</div>
+          <div class="card-subtitle">GWS-01e</div>
+        </div>
+      </div>
+      <div class="card-description">User blocked by Context-Aware Access policy. Usually device or browser issue.</div>
+      <div class="card-meta">
+        <span class="difficulty medium">Medium</span>
+        <span>⏱️ 25 min</span>
+        <span>📊 Common for Contractors</span>
+      </div>
+    </a>
+
+    <!-- Email Issues -->
+    <a href="gws/email-not-receiving.html" class="card" data-category="gws" data-keywords="email not receiving missing spam filter">
+      <div class="card-header">
+        <div class="card-icon gws">📧</div>
+        <div>
+          <div class="card-title">Not Receiving Emails</div>
+          <div class="card-subtitle">GWS-02a</div>
+        </div>
+      </div>
+      <div class="card-description">User reports missing emails. Check spam, filters, routing, and quota.</div>
+      <div class="card-meta">
+        <span class="difficulty easy">Easy</span>
+        <span>⏱️ 15 min</span>
+        <span>📊 Common</span>
+      </div>
+    </a>
+
+    <a href="gws/email-going-to-spam.html" class="card" data-category="gws" data-keywords="email spam filter whitelist allowlist">
+      <div class="card-header">
+        <div class="card-icon gws">🗑️</div>
+        <div>
+          <div class="card-title">Emails Going to Spam</div>
+          <div class="card-subtitle">GWS-02b</div>
+        </div>
+      </div>
+      <div class="card-description">Legitimate emails from known senders going to spam folder.</div>
+      <div class="card-meta">
+        <span class="difficulty easy">Easy</span>
+        <span>⏱️ 10 min</span>
+        <span>📊 Common</span>
+      </div>
+    </a>
+
+    <!-- Drive Issues -->
+    <a href="gws/drive-access-denied.html" class="card" data-category="gws" data-keywords="drive file access denied permission sharing cant open">
+      <div class="card-header">
+        <div class="card-icon gws">📁</div>
+        <div>
+          <div class="card-title">Can't Access Shared File</div>
+          <div class="card-subtitle">GWS-03a</div>
+        </div>
+      </div>
+      <div class="card-description">User can't open a file someone shared with them. Check permissions and sharing.</div>
+      <div class="card-meta">
+        <span class="difficulty easy">Easy</span>
+        <span>⏱️ 10 min</span>
+        <span>📊 Very Common</span>
+      </div>
+    </a>
+
+    <!-- E-Commerce Issues -->
+    <a href="ecommerce/order-missing-shipbob.html" class="card" data-category="ecom" data-keywords="order missing shipbob sync shopify fulfillment">
+      <div class="card-header">
+        <div class="card-icon ecom">📦</div>
+        <div>
+          <div class="card-title">Order Not in ShipBob</div>
+          <div class="card-subtitle">EC-01a</div>
+        </div>
+      </div>
+      <div class="card-description">Customer order placed in Shopify but not showing in ShipBob for fulfillment.</div>
+      <div class="card-meta">
+        <span class="difficulty medium">Medium</span>
+        <span>⏱️ 20 min</span>
+        <span>📊 Occasional</span>
+      </div>
+    </a>
+
+    <a href="ecommerce/inventory-mismatch.html" class="card" data-category="ecom" data-keywords="inventory mismatch sync shopify shipbob stock out">
+      <div class="card-header">
+        <div class="card-icon ecom">📊</div>
+        <div>
+          <div class="card-title">Inventory Count Mismatch</div>
+          <div class="card-subtitle">EC-01b</div>
+        </div>
+      </div>
+      <div class="card-description">Shopify and ShipBob showing different inventory numbers for same product.</div>
+      <div class="card-meta">
+        <span class="difficulty medium">Medium</span>
+        <span>⏱️ 30 min</span>
+        <span>📊 Occasional</span>
+      </div>
+    </a>
+
+    <a href="ecommerce/subscription-failed.html" class="card" data-category="ecom" data-keywords="subscription failed charge declined recharge payment">
+      <div class="card-header">
+        <div class="card-icon ecom">💳</div>
+        <div>
+          <div class="card-title">Subscription Charge Failed</div>
+          <div class="card-subtitle">EC-02a</div>
+        </div>
+      </div>
+      <div class="card-description">Customer's subscription didn't renew. Card declined or payment issue.</div>
+      <div class="card-meta">
+        <span class="difficulty easy">Easy</span>
+        <span>⏱️ 15 min</span>
+        <span>📊 Common</span>
+      </div>
+    </a>
+
+    <a href="ecommerce/tracking-not-updating.html" class="card" data-category="ecom" data-keywords="tracking stuck shipping shipbob carrier">
+      <div class="card-header">
+        <div class="card-icon ecom">🚚</div>
+        <div>
+          <div class="card-title">Tracking Not Updating</div>
+          <div class="card-subtitle">EC-04a</div>
+        </div>
+      </div>
+      <div class="card-description">Customer's tracking number hasn't updated in 48+ hours.</div>
+      <div class="card-meta">
+        <span class="difficulty easy">Easy</span>
+        <span>⏱️ 10 min</span>
+        <span>📊 Common</span>
+      </div>
+    </a>
+
+    <a href="ecommerce/return-not-processed.html" class="card" data-category="ecom" data-keywords="return refund loop not processed pending">
+      <div class="card-header">
+        <div class="card-icon ecom">↩️</div>
+        <div>
+          <div class="card-title">Return Not Processed</div>
+          <div class="card-subtitle">EC-03a</div>
+        </div>
+      </div>
+      <div class="card-description">Customer sent return but refund hasn't processed or inventory not updated.</div>
+      <div class="card-meta">
+        <span class="difficulty medium">Medium</span>
+        <span>⏱️ 20 min</span>
+        <span>📊 Occasional</span>
+      </div>
+    </a>
+
+    <!-- Security Issues -->
+    <a href="gws/suspicious-login.html" class="card" data-category="security gws" data-keywords="suspicious login alert impossible travel security">
+      <div class="card-header">
+        <div class="card-icon security">⚠️</div>
+        <div>
+          <div class="card-title">Suspicious Login Alert</div>
+          <div class="card-subtitle">GWS-01f</div>
+        </div>
+      </div>
+      <div class="card-description">Alert shows login from unusual location or impossible travel detected.</div>
+      <div class="card-meta">
+        <span class="difficulty hard">Escalate</span>
+        <span>⏱️ 30 min</span>
+        <span>📊 Rare</span>
+      </div>
+    </a>
+
+    <a href="gws/data-shared-externally.html" class="card" data-category="security gws" data-keywords="shared externally dlp data leak external sharing">
+      <div class="card-header">
+        <div class="card-icon security">📤</div>
+        <div>
+          <div class="card-title">Sensitive Data Shared Externally</div>
+          <div class="card-subtitle">GWS-03b</div>
+        </div>
+      </div>
+      <div class="card-description">DLP alert or report of sensitive file shared outside company.</div>
+      <div class="card-meta">
+        <span class="difficulty hard">Escalate</span>
+        <span>⏱️ Immediate</span>
+        <span>📊 Rare</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- Scripts Section -->
+  <div class="section-header">
+    <h2>⚡ Automation Scripts</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="cards-grid">
+    <a href="scripts/script-guide.html" class="card" data-category="scripts" data-keywords="script automation python how to run">
+      <div class="card-header">
+        <div class="card-icon" style="background: linear-gradient(135deg, #764ba2, #667eea);">📜</div>
+        <div>
+          <div class="card-title">How to Run Scripts</div>
+          <div class="card-subtitle">Getting Started</div>
+        </div>
+      </div>
+      <div class="card-description">Learn when and how to use the automation scripts. Includes setup and examples.</div>
+      <div class="card-meta">
+        <span class="difficulty easy">Easy</span>
+        <span>⏱️ 15 min read</span>
+      </div>
+    </a>
+  </div>
+
+</div>
+
+<script>
+function filterCards() {
+  const search = document.getElementById('search').value.toLowerCase();
+  const cards = document.querySelectorAll('.card');
+  
+  cards.forEach(card => {
+    const keywords = card.dataset.keywords || '';
+    const title = card.querySelector('.card-title').textContent.toLowerCase();
+    const desc = card.querySelector('.card-description').textContent.toLowerCase();
+    
+    if (keywords.includes(search) || title.includes(search) || desc.includes(search)) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+function filterCategory(category) {
+  // Update active tab
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(card => {
+    if (category === 'all' || card.dataset.category.includes(category)) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>
